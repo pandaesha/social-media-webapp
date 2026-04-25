@@ -1,0 +1,30 @@
+{% extends 'social/base.html' %}
+
+{% block content %}
+<div class="card" style="text-align: center; background-color: var(--light-purple); border-left: none;">
+    <h2 style="color: var(--dark-purple); margin-bottom: 5px;">@{{ user_profile.username }}</h2>
+    <p style="color: gray; margin-top: 0;">{{ user_profile.followers.count }} Followers | {{ user_profile.following.count }} Following</p>
+    
+    {% if user != user_profile %}
+        <form action="{% url 'follow' user_profile.username %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn" style="margin-top: 10px;">
+                {% if is_following %} Unfollow 💔 {% else %} Follow 💜 {% endif %}
+            </button>
+        </form>
+    {% endif %}
+</div>
+
+<h3 style="color: var(--dark-purple); margin-top: 30px;">{{ user_profile.username }}'s Posts</h3>
+
+{% for post in posts %}
+    <div class="card">
+        <p style="font-size: 16px;">{{ post.content }}</p>
+        <small style="color: gray;">{{ post.created_at|date:"M d, Y h:i A" }}</small>
+    </div>
+{% empty %}
+    <div class="card" style="text-align: center; color: gray;">
+        <p>No posts yet.</p>
+    </div>
+{% endfor %}
+{% endblock %}

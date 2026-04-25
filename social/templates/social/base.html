@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilac Social</title>
+    <style>
+        :root {
+            --dark-purple: #4a148c;
+            --main-purple: #9c27b0;
+            --light-purple: #e1bee7;
+            --lilac-bg: #f3e5f5;
+            --white: #ffffff;
+        }
+        body {
+            background-color: var(--lilac-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .navbar {
+            background-color: var(--dark-purple);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .navbar a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+        .navbar a:hover {
+            color: var(--light-purple);
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(156, 39, 176, 0.1);
+            border-left: 5px solid var(--main-purple);
+        }
+        .btn {
+            background-color: var(--main-purple);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: var(--dark-purple);
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--light-purple);
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--main-purple);
+            box-shadow: 0 0 5px var(--light-purple);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div style="font-size: 24px; font-weight: bold; letter-spacing: 1px;">Lilac Social ✨</div>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'feed' %}">Feed</a>
+                <a href="#">Profile ({{ user.username }})</a>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none; border:none; color:white; font-weight:bold; cursor:pointer; margin-left:15px;">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        {% block content %}
+        <!-- Baki pages ka data yahan aayega -->
+        {% endblock %}
+    </div>
+
+</body>
+</html>

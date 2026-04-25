@@ -1,0 +1,18 @@
+{% extends 'social/base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 0 auto; text-align: center;">
+    <h2 style="color: var(--dark-purple);">Welcome Back! ✨</h2>
+    <p style="color: gray; margin-bottom: 20px;">Login to see what your friends are up to.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <div style="text-align: left;">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Login</button>
+    </form>
+    
+    <p style="margin-top: 20px;">Don't have an account? <a href="{% url 'signup' %}" style="color: var(--main-purple); text-decoration: none; font-weight: bold;">Sign up here</a></p>
+</div>
+{% endblock %}

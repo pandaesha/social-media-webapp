@@ -1,0 +1,66 @@
+{% extends 'social/base.html' %}
+
+{% block content %}
+<!-- Post Create Karne Wala Dabba -->
+<div class="card" style="background-color: var(--light-purple); border-left: none;">
+    <h3 style="margin-top: 0; color: var(--dark-purple);">Create a Post 📝</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.content }}
+        <button type="submit" class="btn" style="margin-top: 10px;">Post</button>
+    </form>
+</div>
+
+<!-- Naya Dabba: Find Friends -->
+<div class="card" style="background-color: var(--white); border-color: var(--light-purple);">
+    <h4 style="margin-top: 0; color: var(--main-purple);">Find Friends 🔍</h4>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        {% for user in suggested_users %}
+            <a href="{% url 'profile' user.username %}" class="btn" style="font-size: 14px; padding: 5px 10px; background-color: var(--light-purple); color: var(--dark-purple);">@{{ user.username }}</a>
+        {% empty %}
+            <small style="color: gray;">No other users yet.</small>
+        {% endfor %}
+    </div>
+</div>
+<!-- Posts Dikhane Wala Hissa -->
+<h3 style="color: var(--dark-purple); margin-top: 30px;">Your Feed 🌟</h3>
+
+{% for post in posts %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--lilac-bg); padding-bottom: 10px; margin-bottom: 15px;">
+            <a href="{% url 'profile' post.author.username %}" style="color: var(--main-purple); font-size: 18px; font-weight: bold; text-decoration: none;">@{{ post.author.username }}</a>
+            <small style="color: gray;">{{ post.created_at|date:"M d, Y h:i A" }}</small>
+        </div>
+        
+        <p style="font-size: 16px; line-height: 1.5;">{{ post.content }}</p>
+        
+        <!-- Likes and Comments Count -->
+        <div style="margin-top: 15px; border-top: 1px solid var(--lilac-bg); padding-top: 10px; display: flex; gap: 15px; align-items: center;">
+            <form action="{% url 'like' post.id %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" style="background:none; border:none; color: var(--main-purple); font-size: 14px; cursor: pointer; font-weight: bold;">
+                    💜 {{ post.likes.count }} Likes
+                </button>
+            </form>
+            <span style="color: gray; font-size: 14px;">💬 {{ post.comments.count }} Comments</span>
+        </div>
+
+        <!-- Comment Karne ka box -->
+        <div style="margin-top: 10px; background-color: var(--lilac-bg); padding: 10px; border-radius: 8px;">
+            {% for comment in post.comments.all %}
+                <p style="margin: 5px 0; font-size: 14px;"><strong>@{{ comment.author.username }}:</strong> {{ comment.content }}</p>
+            {% endfor %}
+            <form action="{% url 'comment' post.id %}" method="post" style="display: flex; gap: 10px; margin-top: 10px;">
+                {% csrf_token %}
+                <input type="text" name="content" placeholder="Write a comment..." required style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <button type="submit" class="btn" style="padding: 8px 15px;">Send</button>
+            </form>
+        </div>
+    </div>
+{% empty %}
+    <div class="card" style="text-align: center; color: gray;">
+        <p>No posts yet. Follow someone or create a post! ✨</p>
+    </div>
+{% endfor %}
+
+{% endblock %}
