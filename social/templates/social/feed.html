@@ -7,6 +7,10 @@
     <form method="post">
         {% csrf_token %}
         {{ form.content }}
+        <div style="margin-top: 10px;">
+            <label style="font-size: 14px; color: var(--dark-purple);">English Meaning (optional)</label>
+            {{ form.english_meaning }}
+        </div>
         <button type="submit" class="btn" style="margin-top: 10px;">Post</button>
     </form>
 </div>
@@ -33,6 +37,9 @@
         </div>
         
         <p style="font-size: 16px; line-height: 1.5;">{{ post.content }}</p>
+        {% if post.english_meaning %}
+            <p style="font-size: 14px; color: gray; font-style: italic; margin-top: 5px;">🇬🇧 {{ post.english_meaning }}</p>
+        {% endif %}
         
         <!-- Likes and Comments Count -->
         <div style="margin-top: 15px; border-top: 1px solid var(--lilac-bg); padding-top: 10px; display: flex; gap: 15px; align-items: center;">

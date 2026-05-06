@@ -20,6 +20,9 @@
 {% for post in posts %}
     <div class="card">
         <p style="font-size: 16px;">{{ post.content }}</p>
+        {% if post.english_meaning %}
+            <p style="font-size: 14px; color: gray; font-style: italic; margin-top: 5px;">🇬🇧 {{ post.english_meaning }}</p>
+        {% endif %}
         <small style="color: gray;">{{ post.created_at|date:"M d, Y h:i A" }}</small>
     </div>
 {% empty %}
